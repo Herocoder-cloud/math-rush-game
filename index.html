@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Math Rush — Tricky Math Levels</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=JetBrains+Mono:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="glow-bg"></div>
+
+<!-- START SCREEN -->
+<div id="startScreen" class="screen">
+  <div class="card">
+    <h1 class="logo">MATH <span class="logo-accent">RUSH</span></h1>
+    <p class="tagline">Levels get trickier automatically. Answer fast, keep your streak, don't run out of lives.</p>
+    <div class="best-score">
+      <span class="best-label">Best score</span>
+      <span class="best-value" id="bestScoreDisplay">0</span>
+    </div>
+    <button id="startBtn" class="btn-primary">Start game</button>
+    <p class="hint">3 lives · timed questions · difficulty scales with your level</p>
+  </div>
+</div>
+
+<!-- GAME SCREEN -->
+<div id="gameScreen" class="screen hidden">
+  <header class="hud">
+    <div class="hud-item">
+      <span class="hud-label">Level</span>
+      <span class="hud-value" id="levelDisplay">1</span>
+    </div>
+    <div class="hud-item">
+      <span class="hud-label">Score</span>
+      <span class="hud-value" id="scoreDisplay">0</span>
+    </div>
+    <div class="hud-item lives" id="livesDisplay">❤️❤️❤️</div>
+  </header>
+
+  <div class="progress-track">
+    <div class="progress-fill" id="progressFill"></div>
+  </div>
+
+  <div class="timer-bar-wrap">
+    <div class="timer-bar" id="timerBar"></div>
+  </div>
+
+  <div class="question-area">
+    <div class="streak-badge hidden" id="streakBadge">🔥 <span id="streakCount">0</span> streak</div>
+    <div class="question-text" id="questionText">Loading…</div>
+    <div class="answers-grid" id="answersGrid"></div>
+    <div class="feedback" id="feedback"></div>
+  </div>
+</div>
+
+<!-- LEVEL COMPLETE SCREEN -->
+<div id="levelCompleteScreen" class="screen hidden">
+  <div class="card">
+    <h2 class="level-complete-title">Level <span id="completedLevel">1</span> clear!</h2>
+    <p class="level-complete-sub" id="levelSummary"></p>
+    <button id="nextLevelBtn" class="btn-primary">Next level →</button>
+  </div>
+</div>
+
+<!-- GAME OVER SCREEN -->
+<div id="gameOverScreen" class="screen hidden">
+  <div class="card">
+    <h2 class="game-over-title">Out of lives</h2>
+    <p class="game-over-sub">You reached <strong id="finalLevel">1</strong> with a score of <strong id="finalScore">0</strong>.</p>
+    <p class="game-over-best" id="newBestBadge"></p>
+    <button id="retryBtn" class="btn-primary">Play again</button>
+  </div>
+</div>
+
+<script src="game.js"></script>
+</body>
+</html>
